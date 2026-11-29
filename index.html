@@ -411,7 +411,7 @@
 <script>
 (function(){
   // ── Paper numbers ────────────────────────────────
-  //   QP : Table "tab:qp-results" and Figure "fig:qp-pareto" (d=2000, batch 64, ASPL medians over 4 seeds)
+  //   QP : Table "tab:qp-results" and Figure "fig:qp-pareto" (d=2000, batch 64, medians over 4 seeds; JAXOpt one run)
   //   IK : Table "tab:ik-closedloop-final" (closed loop) and the amortized-IK paragraph (1024 held-out frames)
   //   FM : Figure "fig:fm" (100 fixed episodes per task)
   const C = { aspl:"#2563eb", aspl2:"#60a5fa", pinet:"#ea580c", jax:"#64748b", base:"#cbd5e1", mid:"#94a3b8" };
@@ -426,23 +426,23 @@
       sub: { RS:"Relative suboptimality", Time:"Training wall-clock" },
       subDefault: "RS",
       xLabel: "active-set ratio",
-      metricLabel: { RS:"test RS (log)", Time:"seconds (log)" },
+      metricLabel: { RS:"test |RS| (log)", Time:"seconds (log)" },
       subtitle: { RS:"d = 2000 · test relative suboptimality vs. active-set ratio", Time:"d = 2000 · total training wall-clock vs. active-set ratio" },
       series: {
         RS: [
-          { name:"ASPL",        color:C.aspl,  y:[1.82e-4,1.93e-4,1.92e-4,1.70e-4,2.39e-4,1.55e-4,2.30e-4,2.42e-4,1.51e-4] },
-          { name:"ASPL-B",      color:C.aspl2, y:[1.89e-4,1.66e-4,1.83e-4,1.99e-4,2.16e-4,1.74e-4,2.76e-4,1.85e-4,1.62e-4] },
-          { name:"Πnet",   color:C.pinet, y:[1.620e-4,1.910e-4,2.120e-4,6.281e-4,2.850e-3,1.489e-2,5.718e-2,9.618e-2,1.650e-1] },
+          { name:"ASPL",        color:C.aspl,  y:[1.68e-4,1.64e-4,1.75e-4,1.99e-4,2.23e-4,1.60e-4,2.10e-4,1.81e-4,1.48e-4] },
+          { name:"ASPL-B",      color:C.aspl2, y:[1.71e-4,1.77e-4,1.80e-4,1.93e-4,1.61e-4,1.64e-4,3.30e-4,1.78e-4,1.38e-4] },
+          { name:"Πnet",   color:C.pinet, y:[1.72e-4,1.69e-4,1.52e-4,1.15e-4,4.00e-5,2.02e-4,8.08e-3,6.06e-3,2.33e-2] },
           { name:"JAXOpt",      color:C.jax,   y:[1.880e-4,2.623e-4,3.208e-4,4.943e-4,6.798e-4,1.316e-3,6.573e-4,1.347e-3,1.025e-3] },
         ],
         Time: [
-          { name:"ASPL",        color:C.aspl,  y:[64,63,61,82,77,80,94,96,95] },
-          { name:"ASPL-B",      color:C.aspl2, y:[81,90,115,142,180,183,206,225,266] },
-          { name:"Πnet",   color:C.pinet, y:[172,171,184,176,178,186,193,193,193] },
+          { name:"ASPL",        color:C.aspl,  y:[64,57,56,74,75,78,93,97,95] },
+          { name:"ASPL-B",      color:C.aspl2, y:[84,101,121,137,167,194,229,252,300] },
+          { name:"Πnet",   color:C.pinet, y:[157,162,170,171,172,177,178,178,178] },
           { name:"JAXOpt",      color:C.jax,   y:[7886,8217,8135,7938,8285,9560,10630,11547,14049] },
         ],
       },
-      yRange: { RS:[1e-4,1], Time:[50,20000] },
+      yRange: { RS:[1e-5,1], Time:[50,20000] },
       caption: {
         RS:   "",
         Time: "",
@@ -458,13 +458,13 @@
       metricLabel: { VegaErr:"max task error (log)", VegaViol:"frames violating a limit (%)", G1Err:"max task error (log)", G1Viol:"frames violating a limit (%)" },
       subtitle: { VegaErr:"Dexmate Vega-1 (17 DoF) · 1024 held-out frames", VegaViol:"Dexmate Vega-1 (17 DoF) · 1024 held-out frames", G1Err:"Unitree G1 (35 DoF) · 1024 held-out frames", G1Viol:"Unitree G1 (35 DoF) · 1024 held-out frames" },
       series: {
-        VegaErr:  [3.3e+0, 1.7e+0, 2.9e-12, 3.3e-12],
-        VegaViol: [67.2, 0.0, 0.4, 0.2],
-        G1Err:    [3.0e+0, 7.0e+0, 3.3e-11, 3.4e-11],
-        G1Viol:   [77.5, 0.0, 0.2, 0.1],
+        VegaErr:  [2.9e+05, 4.4e+00, 3.7e-08, 8.6e-08],
+        VegaViol: [74.7, 0.0, 1.5, 2.1],
+        G1Err:    [2.3e+00, 4.7e+00, 2.9e-12, 2.9e-12],
+        G1Viol:   [73.7, 0.0, 0.0, 0.0],
       },
       log: { VegaErr:true, G1Err:true },
-      yRange: { VegaErr:[1e-13,1e2], G1Err:[1e-13,1e2], VegaViol:[0,100], G1Viol:[0,100] },
+      yRange: { VegaErr:[1e-13,1e6], G1Err:[1e-13,1e2], VegaViol:[0,100], G1Viol:[0,100] },
       caption: { VegaErr: "", VegaViol: "", G1Err: "", G1Viol: "" }
     },
     ikbar: {
